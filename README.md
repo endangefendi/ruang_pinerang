@@ -42,22 +42,6 @@ Aplikasi ini dirancang agar dapat digunakan **tanpa koneksi internet**, tanpa ik
 
 > Unduh APK hanya dari halaman Releases resmi repository ini. Android dapat menampilkan peringatan saat memasang aplikasi dari luar Play Store.
 
-## 🌐 GitHub Pages
-
-1. Buka **Settings → Pages** pada repository.
-2. Pada **Build and deployment**, pilih **Deploy from a branch**.
-3. Pilih branch utama (umumnya `main`) dan folder `/(root)`.
-4. Klik **Save** dan tunggu proses deployment selesai.
-5. GitHub akan menampilkan alamat website Pages pada bagian Pages.
-
-Pastikan `index.html` berada di root repository. Ganti tautan unduhan placeholder di dalam file tersebut:
-
-```text
-https://github.com/GANTI-USERNAME/GANTI-NAMA-REPO/releases/latest
-```
-
-dengan alamat Releases repository Anda yang sebenarnya.
-
 ## 🔒 Privasi
 
 Informasi yang disampaikan pada halaman proyek menyebutkan bahwa Ruang Pinerang tidak mengumpulkan atau mengirimkan data pengguna. Nama panggilan, avatar, skor, dan koleksi anak disimpan di perangkat. Data tersebut akan ikut terhapus ketika profil dihapus dari aplikasi atau aplikasi dihapus.
