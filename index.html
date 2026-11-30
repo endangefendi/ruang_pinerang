@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ruang Pinerang: aplikasi belajar anak yang bisa dimainkan tanpa internet</title>
+<meta name="description" content="Ruang Pinerang adalah aplikasi belajar Android untuk anak usia 4–8 tahun. Kenali benda, warna, bentuk, hewan, huruf, membaca, dan berhitung melalui permainan offline tanpa iklan.">
+<meta name="theme-color" content="#fff4d6">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="id_ID">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Ruang Pinerang — Belajar sambil bermain">
+<meta name="twitter:description" content="Aplikasi belajar anak usia 4–8 tahun. Offline, tanpa iklan, dan tanpa login.">
+<meta property="og:title" content="Ruang Pinerang">
+<meta property="og:description" content="Aplikasi belajar anak usia 4–8 tahun yang bisa dimainkan tanpa internet, tanpa iklan, dan tanpa login.">
+<meta name="color-scheme" content="light">
+<style>
+:root{
+  --ink:#2b2a33; --soft:#5c5b66; --sun:#fff4d6; --white:#fff;
+  --rumah:#ff9a5c; --rumah-l:#ffe3d0;
+  --hutan:#4caf50; --hutan-l:#dff3e0;
+  --sekolah:#3f8cff; --sekolah-l:#dcebff;
+  --btn:#1d5fd1;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:ui-rounded,"Nunito","Trebuchet MS",system-ui,sans-serif;color:var(--ink);background:var(--white);line-height:1.6;font-size:18px;-webkit-font-smoothing:antialiased}
+a{color:var(--btn)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+header{padding:14px 0}
+header .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.brand{font-weight:800;font-size:1.15rem;text-decoration:none;color:var(--ink)}
+nav a{margin-left:18px;color:var(--ink);text-decoration:none;font-weight:600}
+nav a:hover{text-decoration:underline}
+.hero{background:var(--sun);padding:48px 0 56px}
+.hero .wrap{display:grid;grid-template-columns:1fr auto;gap:32px;align-items:center}
+.lion{font-size:9rem;line-height:1}
+h1{font-size:clamp(2.4rem,6vw,3.8rem);line-height:1.1;margin:0 0 14px}
+.lead{font-size:1.25rem;max-width:34em;margin:0 0 24px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;padding:14px 26px;border-radius:999px;font-weight:800;text-decoration:none;border:3px solid var(--btn)}
+.btn.main{background:var(--btn);color:var(--white)}
+.btn.alt{color:var(--btn);background:transparent}
+.note{margin:16px 0 0;color:var(--soft);font-size:1rem}
+section{padding:56px 0}
+h2{font-size:clamp(1.7rem,4vw,2.3rem);line-height:1.2;margin:0 0 8px}
+.sub{color:var(--soft);margin:0 0 28px;max-width:38em}
+.worlds{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.world{border-radius:28px;padding:26px;border:4px solid;transition:transform .18s ease,box-shadow .18s ease}\n.world:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(43,42,51,.08)}
+.world h3{margin:0 0 4px;font-size:1.5rem}
+.world p{margin:0 0 14px;color:var(--soft)}
+.world ul{list-style:none;margin:0;padding:0}
+.world li{padding:8px 0;border-top:2px solid rgba(43,42,51,.12)}
+.world li b{display:block}
+.world li span{color:var(--soft);font-size:.95rem}
+.rumah{background:var(--rumah-l);border-color:var(--rumah)}
+.hutan{background:var(--hutan-l);border-color:var(--hutan)}
+.sekolah{background:var(--sekolah-l);border-color:var(--sekolah)}
+.features{background:var(--sun)}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px 36px}
+.feat article{display:grid;grid-template-columns:48px 1fr;gap:12px}
+.feat .e{font-size:2rem;line-height:1.2}
+.feat h3{margin:0 0 2px;font-size:1.15rem}
+.feat p{margin:0;color:var(--soft)}
+ol.steps{padding-left:1.3em;max-width:40em}
+ol.steps li{margin-bottom:10px}
+details{border-top:2px solid rgba(43,42,51,.15);padding:14px 0;max-width:44em}
+details:last-of-type{border-bottom:2px solid rgba(43,42,51,.15)}
+summary{font-weight:800;cursor:pointer}
+details p{margin:8px 0 0;color:var(--soft)}
+.privacy{background:var(--hutan-l)}
+.privacy p{max-width:40em;margin:0 0 12px}
+footer{padding:28px 0;color:var(--soft);font-size:1rem;border-top:1px solid rgba(43,42,51,.10)}\n@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+@media (max-width:700px){
+  body{font-size:17px}
+  .hero .wrap{grid-template-columns:1fr}
+  .lion{font-size:6rem}
+  nav a{margin:0 14px 0 0}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="#atas">Ruang Pinerang</a>
+    <nav aria-label="Menu halaman">
+      <a href="#dunia">Dunia belajar</a>
+      <a href="#fitur">Fitur</a>
+      <a href="#pasang">Cara pasang</a>
+      <a href="#privasi">Privasi</a>
+    </nav>
+  </div>
+</header>
+
+<main id="atas">
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <h1>Belajar sambil bermain, di mana saja</h1>
+        <p class="lead">Ruang Pinerang adalah aplikasi Android untuk anak usia 4–8 tahun. Anak mengenal benda, warna, bentuk, hewan, huruf, membaca, dan berhitung lewat permainan 10 soal. Semuanya bisa dimainkan tanpa internet.</p>
+        <div class="btns">
+          <!-- GANTI alamat di bawah dengan alamat Releases repositori Anda -->
+          <a class="btn main" href="https://github.com/GANTI-USERNAME/GANTI-NAMA-REPO/releases/latest">Unduh aplikasi (APK)</a>
+          <a class="btn alt" href="#dunia">Lihat dunia belajar</a>
+        </div>
+        <p class="note">Untuk Android 7.0 ke atas. Tanpa iklan, tanpa login, tanpa internet.</p>
+      </div>
+      <div class="lion" aria-hidden="true">🦁</div>
+    </div>
+  </div>
+
+  <section id="dunia">
+    <div class="wrap">
+      <h2>Tiga dunia, sembilan permainan</h2>
+      <p class="sub">Setiap permainan bisa dibuka sendiri-sendiri. Anak memilih dunia, lalu memilih permainan yang ingin dimainkan.</p>
+      <div class="worlds">
+        <div class="world rumah">
+          <h3>🏠 Dunia Rumah</h3>
+          <p>Mengenal hal-hal di sekitar rumah.</p>
+          <ul>
+            <li><b>🛋️ Mengenal Benda</b><span>Nama, fungsi, dan tempat benda di rumah.</span></li>
+            <li><b>🎨 Mengenal Warna</b><span>Warna dasar, campuran warna, dan pelangi.</span></li>
+            <li><b>🔷 Mengenal Bentuk</b><span>Lingkaran, segitiga, bintang, dan teman-temannya.</span></li>
+          </ul>
+        </div>
+        <div class="world hutan">
+          <h3>🌳 Dunia Hutan</h3>
+          <p>Berkenalan dengan hewan dan rumahnya.</p>
+          <ul>
+            <li><b>🐘 Tebak Hewan</b><span>Menebak hewan dari gambar dan teka-teki.</span></li>
+            <li><b>🌿 Habitat Hewan</b><span>Hewan ini tinggal di mana?</span></li>
+            <li><b>🔊 Suara Hewan</b><span>Dengarkan suaranya, lalu tebak hewannya.</span></li>
+          </ul>
+        </div>
+        <div class="world sekolah">
+          <h3>🏫 Dunia Sekolah</h3>
+          <p>Bekal dasar untuk masuk sekolah.</p>
+          <ul>
+            <li><b>🔤 Huruf</b><span>Huruf besar dan kecil, urutan abjad, huruf vokal.</span></li>
+            <li><b>📖 Membaca</b><span>Mengenal kata, suku kata, dan kalimat pendek.</span></li>
+            <li><b>🔢 Berhitung</b><span>Menghitung gambar, menambah, dan mengurang.</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="fitur" class="features">
+    <div class="wrap">
+      <h2>Dibuat supaya anak mau kembali bermain</h2>
+      <p class="sub">Soal disesuaikan dengan kemampuan anak, dan setiap usaha ada hadiahnya.</p>
+      <div class="feat">
+        <article><span class="e" aria-hidden="true">📵</span><div><h3>Tanpa internet</h3><p>Semua soal, gambar, dan suara sudah ada di dalam aplikasi.</p></div></article>
+        <article><span class="e" aria-hidden="true">👨‍👩‍👧‍👦</span><div><h3>Satu HP, banyak anak</h3><p>Setiap anak punya profil sendiri. Skor, level, dan koleksinya tidak tercampur.</p></div></article>
+        <article><span class="e" aria-hidden="true">📚</span><div><h3>Lebih dari 1.000 soal</h3><p>Setiap permainan mengambil 10 soal acak, jadi tidak membosankan.</p></div></article>
+        <article><span class="e" aria-hidden="true">🌱</span><div><h3>Level yang ikut tumbuh</h3><p>Anak naik dari Pemula ke Berkembang, lalu Hebat, dan soalnya ikut menantang.</p></div></article>
+        <article><span class="e" aria-hidden="true">🏆</span><div><h3>Koleksi dan pencapaian</h3><p>Bintang, stempel, lencana, dan pencapaian menyemangati anak untuk terus belajar.</p></div></article>
+        <article><span class="e" aria-hidden="true">📜</span><div><h3>Riwayat belajar</h3><p>Orang tua bisa melihat permainan apa saja yang sudah dimainkan beserta skornya.</p></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="pasang">
+    <div class="wrap">
+      <h2>Cara memasang</h2>
+      <p class="sub">Aplikasi dibagikan sebagai berkas APK, jadi pemasangannya sedikit berbeda dari Play Store.</p>
+      <ol class="steps">
+        <li>Ketuk tombol “Unduh aplikasi (APK)”, lalu unduh berkas terbaru dari halaman Releases.</li>
+        <li>Buka berkas yang sudah diunduh. Jika HP menolak, izinkan pemasangan dari sumber ini saat diminta.</li>
+        <li>Ketuk Pasang, lalu tunggu sampai selesai.</li>
+        <li>Buka Ruang Pinerang, buat profil untuk anak, dan mulai bermain.</li>
+      </ol>
+      <h2 style="margin-top:40px">Pertanyaan yang sering muncul</h2>
+      <details><summary>Untuk anak usia berapa?</summary><p>Soal dirancang untuk anak usia 4–8 tahun. Anak yang lebih kecil sebaiknya ditemani saat bermain.</p></details>
+      <details><summary>Perlu internet?</summary><p>Tidak. Aplikasi tidak meminta izin internet sama sekali, jadi aman dimainkan di perjalanan.</p></details>
+      <details><summary>Versi Android berapa yang didukung?</summary><p>Android 7.0 (Nougat) ke atas.</p></details>
+      <details><summary>Apakah ada iklan atau pembelian di dalam aplikasi?</summary><p>Tidak ada iklan, tidak ada pembelian, dan tidak perlu login.</p></details>
+    </div>
+  </section>
+
+  <section id="privasi" class="privacy">
+    <div class="wrap">
+      <h2>Privasi anak terjaga</h2>
+      <p>Ruang Pinerang tidak mengumpulkan data apa pun. Nama panggilan, avatar, skor, dan koleksi anak hanya tersimpan di HP itu sendiri dan tidak pernah dikirim ke mana pun.</p>
+      <p>Menghapus profil di dalam aplikasi, atau menghapus aplikasinya, ikut menghapus semua data tersebut.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">© 2026 Ruang Pinerang. Dibuat dengan sepenuh hati untuk anak-anak Indonesia.</div>
+</footer>
+
+</body>
+</html>
